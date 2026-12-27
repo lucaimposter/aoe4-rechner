@@ -5,7 +5,7 @@ let src=fs.readFileSync('src/index.html','utf8').replaceAll('<!--PATCH-->',patch
 const a=src.indexOf('const esc=')<0?src.indexOf('const $=i=>'):0,b=src.indexOf('const cst=x=>');
 const js=src.slice(src.indexOf('const CIV={'),b).replace('let U=[]',"var U=JSON.parse(fs.readFileSync('dist/units.json')).map(r=>(r.F=r.f.split(' '),r))");
 const tx=src.slice(src.indexOf('const TX={'),src.indexOf('function steps(st,i)'));const dv=src.match(/const DV=(\[.*\]);/)[1];
-const {CIV,K,EC,TX,VT,find,strip,DE,DV,REF}=new Function('fs',`const f=(n,d=1)=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:d});const esc=s=>s;${js};${tx};return{CIV,K,EC,TX,VT,find,strip,DE,REF,DV:${dv}}`)(fs);
+const {CIV,K,EC,TX,VT,BR,find,strip,DE,DV,REF}=new Function('fs',`const f=(n,d=1)=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:d});const esc=s=>s;${js};${tx};return{CIV,K,EC,TX,VT,BR,find,strip,DE,REF,DV:${dv}}`)(fs);
 const CB=JSON.parse(fs.readFileSync('dist/combos.json'));
 const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const slug=n=>n.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -17,6 +17,7 @@ const ul=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`,put=(p,s)=>{fs.mkdi
 const AGE=['','I','II','III','IV'],urls=['','fraktionen/'];
 for(const[c,n]of Object.entries(CIV)){const k=K[c],t=TX[c],u=slug(n)+'/',D=t?.D||DV;urls.push(u);
  const plans=t?[['2 Dorfzentren',[...t.o,t.le,...t.t,...t.s,t.me]],['Fast Castle',[...t.o,t.lf,t.mf,...t.h]],['Früher Druck',[...t.o,t.la,...t.p,...t.q,...t.d]],['Spätes Spiel',[...t.r,...t.x,...t.y,...t.z]]]:[['2 Dorfzentren',VT.tc2.flat()],['Fast Castle',VT.fc.flat()],['Früher Druck',VT.agg.flat()],['Spätes Spiel',VT.imp.flat()]];
+ const B=BR[c];plans.push(['Feudal-All-in',[...(t?[t.la,...t.p]:VT.allin.flat()),...B.a]],['Nach Zeitalter III voll aggressiv',[...(t?[t.ma]:[]),...B.w]],['Nach Zeitalter III wirtschaftlich bis Imperium',[...(t?[t.me]:[]),...B.b,...(t?t.x:[])]]);
  const army=[2,3,4].map(a=>{const x=CB[c][a].all[0];return`<b>Zeitalter ${AGE[a]}:</b> `+x.u.map(([b,s])=>{const r=find(c,b,a);return`${s} % ${e(strip(r.n))}${DE[b]?` (${DE[b]})`:''}`}).join(' + ')});
  put(u,page(`AoE4 ${n}: Wirtschaft, Build Order und beste Einheiten`,`${n} in Age of Empires 4: Boni ausreizen, Fahrpläne für 2 TC, Fast Castle und frühen Druck und die beste Armee. Stand: Patch ${patch}.`,u,'../',`${n} in AoE4`,k[0],
  `<p><a class="go" href="../?civ=${c}#wirtschaft">Verteilung ausrechnen</a><a class="go" href="../?civ=${c}#armee">Beste Armee ansehen</a></p><h2>Was dich bremst</h2><p>${k[1]}</p>${plans.map(([h,l])=>`<h2>${h}</h2><ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>`).join('')}<h2>${D[0]}</h2>${ul(D[1])}<h2>Beste Einheiten-Mischung</h2>${ul(army)}<p>Anteile nach Ressourcen, simuliert gegen typische Gegner-Armeen ohne Belagerung und Fähigkeiten.</p><h2>Tipps</h2>${ul(EC[c].t)}`))}

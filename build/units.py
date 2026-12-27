@@ -50,7 +50,9 @@ for x in d:
   if est: rec['e']=1
   if c&{'hero','leader','khan','daimyo','scout'} or 'Hero' in dc or x['baseId'] in('king','batu-khan','lord-of-lancaster','khan') or 'scout' in x['baseId']: rec['H']=1
   if both: rec['x']=1
-  k=json.dumps(rec,sort_keys=True); out.setdefault(k,(rec,[]))[1].extend(x['civs'])
+  k=json.dumps(rec,sort_keys=True)
+  pb=x.get('producedBy') or ['']; rec['B']=next((g for g in('barracks','archery-range','stable','siege-workshop') if g in pb),pb[0])
+  out.setdefault(k,(rec,[]))[1].extend(x['civs'])
 rs=[]
 for r,cv in out.values(): r['f']=' '.join(sorted(set(cv))); rs.append(r)
 rs.sort(key=lambda r:(r['n'],r['a']))
