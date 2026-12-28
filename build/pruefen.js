@@ -6,7 +6,7 @@ const M=new Function('fs','const esc=s=>String(s);'+s+';return{CIV,ST,NX,LM,NOT,
 const err=new Map(),bad=(t,w)=>err.has(t)?err.get(t).n++:err.set(t,{n:1,w});
 // Regeln: [Fraktionen, verbotener Text, warum]
 const R=[
-['vik',/brauchen (doppelt so viel|sehr viel) Nahrung|Nahrung für (zwei|drei) Dorfzentren|Häuser bauen/,'Wikinger-Dorfbewohner kosten keine Nahrung, Platz kommt aus Langhäusern'],
+['vik',/brauchen (doppelt so viel|sehr viel) Nahrung|Nahrung für (zwei|drei) Dorfzentren|Häuser bauen|Dorfbewohner baust du/,'Wikinger-Dorfbewohner kosten keine Nahrung, Platz kommt aus Langhäusern'],
 ['mo gol',/\bFelder\b|Holz und Stein haben|(mehr|weitere|neue) Häuser/,'keine Felder, keine Häuser, Dorfzentrum ohne Stein'],
 ['ma',/Holz und Stein haben/,'Dorfzentrum kostet Gold statt Stein'],
 ['by mac',/mit Rammböcken/,'Ramme gibt es erst in Zeitalter III'],
