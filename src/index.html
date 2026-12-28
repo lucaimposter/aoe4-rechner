@@ -767,6 +767,9 @@ function macro(){
   // etwas Gold für Upgrades und etwas Holz für Häuser und Lager gehören immer dazu
   const low=(r,w)=>{while(v[r]<w){const g=RS.reduce((q,z)=>z!=r&&v[z]>v[q]?z:q,r=='F'?'W':'F');v[g]--;v[r]++}};
   if(a>1&&!tc){low('W',Math.max(2,Math.round(x.N*(vik?(a==2?.3:.2):a==2?.15:.12))));if(x.N>=20)low('G',3)}
+  // Wikinger: Dorfbewohner kosten keine Nahrung. Beim Sparen auf III daher mehr Gold, wie in der veröffentlichten Build Order (13/11/10)
+  if(vik&&a==2&&x.tc>1&&p[3].includes('lm'))while(v.F>1.5*v.G){v.F--;v.G++}
+  const kv=vik&&{tc2:{3:'Deine Dorfbewohner kommen aus beiden Dorfzentren gratis. Nahrung brauchst du nur für den Aufstieg und die Armee. Was dich bremst, ist Holz für Langhäuser.'},fc2:{2:'Deine Dorfbewohner sind gratis. Nahrung und Gold gehen deshalb fast ganz in den Aufstieg.'},tc3:{4:'Drei Dorfzentren liefern gratis Dorfbewohner, aber nur, solange genug Langhäuser stehen. Nahrung ist nur für Aufstieg und Armee.'}}[E.st]?.[i];
   // Rallye
   let ral;
   if(!prev&&a==1)ral=`Erst Nahrung, dann ${v.G} aufs Gold, danach ${v.W?'Holz':'Nahrung und Holz'}.`;
@@ -781,7 +784,7 @@ function macro(){
   let lm='';if(goals.includes('lm')){const w=E.nx=='w'&&fol();lm=a==1?(vik?(fight?'Baugr Fort: gleichzeitig deine erste Kaserne.':'Konungr Hall: bringt dauerhaft Nahrung.'):fight?t.la:/^fc/.test(E.st)?t.lf:t.le):a==2?(vik?'Valdemar Castle: zählt zugleich als Bergfried.':W?wtx(3):w?t.ma:t.me):vik?'Kongens Dør Cathedral: bringt mit vielen Langhäusern sehr viel Gold.':W?wtx(4):(t.x||[''])[0]}
   let am=md,tx=at;if(a==1){const d=DK[E.civ];if(d&&(d[0]=='!'||fight||E.st=='std')){am='d';tx=d.replace('!','')}else{am='v';tx='Noch keine. Der Späher holt Schafe und schaut, was der Gegner vorhat.'}}
   const ln=lm.split(':')[0].trim();if(lm&&a>2)for(let z=side.length;z--;)if(side[z].includes(ln)||side[z].includes(ln.split(' ').slice(0,2).join(' ')))side.splice(z,1);
-  return{name,a,N:x.N,v,key,ral,side,lm:lm.replace(/^\s+/,''),am,at:tx,u:a>1&&x.pb>=1&&x.u?strip(x.u.n):'',tc:x.tc,br:fl&&i==k+1}})}
+  return{name,a,N:x.N,v,key:kv||(vik&&a>2?key+' Nahrung brauchst du hier nur für Armee, Upgrades und Aufstieg, nicht für Dorfbewohner.':key),ral,side,lm:lm.replace(/^\s+/,''),am,at:tx,u:a>1&&x.pb>=1&&x.u?strip(x.u.n):'',tc:x.tc,br:fl&&i==k+1}})}
 const stage=m=>`${m.br?`<li class="br"><h3>Ab hier: ${NXT[E.nx]}</h3></li>`:''}<li><h3>${m.name}</h3><p class="sub">Zeitalter ${AGE[m.a]}, am Ende rund ${m.N} Dorfbewohner${m.tc>1?`, ${m.tc} Dorfzentren`:''}</p><p>${m.key}</p>`+
  `<div class="sp">${RS.map(r=>`<div class="${m.v[r]?'':'z'}" style="border-color:var(--${r})"><b>${m.v[r]}</b>${RN[r]}</div>`).join('')}</div><p><b>Rallye:</b> ${m.ral}</p>${m.side.length?`<p><b>Nebenbei:</b></p><ul>${m.side.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${m.lm?`<p><b>${/^(ab|ay)$/.test(E.civ)?'Flügel':'Wahrzeichen'}:</b> ${m.lm}</p>`:''}<div class="at ${m.am}"><b>${ALB[m.am]}</b><p>${m.at}</p>${m.u?`<p class="sub">Gerechnet mit: ${esc(m.u)}</p>`:''}</div></li>`;
 
