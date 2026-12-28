@@ -26,3 +26,4 @@ Age of Empires IV © Microsoft Corporation. AoE4 Rechner entstand nach Microsoft
 ## Prüfung vor dem Veröffentlichen
 
 `build/pruefen.js` läuft bei jedem Bau. Sie testet alle Pläne aller 25 Fraktionen auf Widersprüche zu den Spielregeln (zum Beispiel Nahrung für Wikinger-Dorfbewohner, Stein für ein Dorfzentrum der Mongolen). Bei einem Fehler bricht der Bau ab und die alte Version bleibt online. Neue Regeln kommen in die Liste `R`.
+- **Wahrzeichen und Fähigkeiten:** `node build/abgleich.js` stellt die eigenen Texte neben die Spieldaten, auch neben die Fähigkeiten. Nach jedem Patch durchgehen.

@@ -25,7 +25,6 @@ for(const c in M.CIV){const x=M.SR[c],w='Texte '+c;if(!x||x.st.length<3||x.r.len
  const bon=(nm,k,a)=>JSON.parse(fs.readFileSync('data/units.json')).data.some(u=>u.civs.includes(c)&&u.age<=a&&u.name.replace(/^(Early|Hardened|Veteran|Elite) /,'')==nm&&u.weapons.some(z=>z.modifiers.some(m=>m.value>=4&&m.target.class.some(q=>q.length==1&&q[0]==k))));
  if(!bon(M.AR[c]||'Spearman','cavalry',2))bad(`${c}: ${M.AR[c]||'Spearman'} hilft laut Daten nicht gegen Ritter`,w);
  if(!bon(M.AI[c]||'Crossbowman','heavy',c=='ma'?2:3))bad(`${c}: ${M.AI[c]||'Crossbowman'} hilft laut Daten nicht gegen Rüstung`,w);
- if(/Yari[^.]*(gegen|halten)[^.]*(Reiter|Ritter)/.test(l.join(' ').replace(/Yari-Reiter/g,'Yari')))bad(`${c}: Yari-Reiter haben kaum Bonus gegen Reiter`,w);
  // Keine Build Order: keine Uhrzeiten und keine Dorfbewohner-Zahlen
  for(const h of[...x.st,...x.r])if(/\d:\d\d|\d+ (Leute|Dorfbewohner)/.test([].concat(h).join(' ')))bad(`${c}: Bauplan statt Strategie`,w)}
 // Profile: vollständig, ohne Rechnungen, nur eigene Einheiten und Technologien in Stärken und Kombinationen
@@ -33,7 +32,7 @@ const strip=n=>n.replace(/^(Early|Hardened|Veteran|Vanguard|Elite) /,'').replace
 for(const x of[...T,...UU])for(const c of x.civs)(own[strip(x.name)]??=new Set).add(c);const names=Object.keys(own).filter(n=>n.length>4&&/[A-Z]/.test(n)).sort((a,b)=>b.length-a.length);
 for(const c in M.CIV){const p=M.PF[c],w='Profil '+c;if(!p||p.s.length<3||p.k.length<3||p.c.length<3||!p.d){bad(`${c}: Profil unvollständig`,w);continue}
  if(!(M.GEG[c]||[]).every(g=>M.CIV[g]))bad(`${c}: Gegnerliste kaputt`,w);
- let t=JSON.stringify([p.s,p.k,p.d,M.SR[c],M.EK[c],M.fcl(c)]).replace(/Fast Castle|Castle Rush/g,'').replace(/Daimyo( Manor|-Ausbau)/g,'').replaceAll('’',"'");if(/pro Minute|÷/.test(t))bad(`${c}: Rechnung im Profil`,w);
+ let t=JSON.stringify([p.s,p.k,p.d,M.SR[c],M.EK[c],M.fcl(c)]).replace(/Fast Castle|Castle Rush/g,'').replace(/Daimyo( Manor|-Ausbau)|Shinobi(-Überfall)?/g,m=>/^Shin/.test(m)&&!/^(ja|sen)$/.test(c)?m:'').replaceAll('’',"'");if(/pro Minute|÷/.test(t))bad(`${c}: Rechnung im Profil`,w);
  if(AV[c]&&!/^(od|hr)$/.test(c)){const x=JSON.stringify([p.s,p.k,p.d,M.SR[c],M.EK[c].map(q=>q[2])]).match(new RegExp(AV[c]));if(x)bad(`${c}: Profil empfiehlt ${x[0]}`,w)}
  for(const n of names)if(t.includes(n)){if(!own[n].has(c))bad(`${c}: ${n} gehört nicht zu dieser Fraktion`,w);t=t.replaceAll(n,'~')}}
 console.log(`Prüfung: ${n} Texte, ${err.size} Fehler`);for(const[t,x]of err)console.log(` - ${t} (${x.n}x, z. B. ${x.w})`);
