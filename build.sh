@@ -9,5 +9,6 @@ git -C data/repo log --format=%s | grep -oE '[0-9]+\.[0-9]+\.[0-9]{3,}' | head -
 [ -s data/patch.txt ] || echo "unbekannt" > data/patch.txt
 python3 build/units.py
 node build/combos.js 2>/dev/null
+node build/gegner.js
 node build/pruefen.js
 node build/pages.js

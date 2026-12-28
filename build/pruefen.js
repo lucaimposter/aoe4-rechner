@@ -2,7 +2,7 @@
 // Bei einem Fehler bricht der Bau ab, die alte Website bleibt online.
 const fs=require('fs');let s=fs.readFileSync('src/index.html','utf8');
 s=s.slice(s.indexOf('const f=(n,d=1)'),s.indexOf('function ebuild')).replace('let U=[]',"var U=JSON.parse(fs.readFileSync('dist/units.json')).map(r=>(r.F=r.f.split(' '),r))");
-const M=new Function('fs','const esc=s=>String(s);'+s+';return{CIV,ST,NX,LM,NOT,NB,macro,stage,plan,E,U,strip}')(fs);
+const M=new Function('fs','const esc=s=>String(s);'+s+';return{PF,GEG,CIV,ST,NX,LM,NOT,NB,macro,stage,plan,E,U,strip}')(fs);
 const err=new Map(),bad=(t,w)=>err.has(t)?err.get(t).n++:err.set(t,{n:1,w});
 // Regeln: [Fraktionen, verbotener Text, warum]
 const R=[
@@ -33,7 +33,13 @@ for(const c in M.CIV)for(const st in M.ST)for(const nx in M.NX){Object.assign(M.
   if(AV[c]&&new RegExp(AV[c]).test(x.lm))bad(`${c}: empfiehlt schwaches Wahrzeichen „${x.lm.split(':')[0]}“`,w);
   if(x.u&&!M.U.some(r=>r.F.includes(c)&&r.a<=x.a&&M.strip(r.n)==x.u))bad(`${c}: ${x.u} gibt es in Zeitalter ${x.a} nicht`,w);
   if(new Set(x.side).size!=x.side.length)bad(`${c}: doppelter Tipp in „${x.name}“`,w)}}
-// Sammel-Upgrades gegen den Datensatz
-const T=JSON.parse(fs.readFileSync('data/technologies.json')).data;for(const t of['Double Broadax','Horticulture','Specialized Pick']){const have=T.filter(x=>x.name==t).flatMap(x=>x.civs),miss=Object.keys(M.CIV).filter(c=>!have.includes(c)&&c!='od').sort().join(' ');if(miss!=(M.NOT[t]||'').split(' ').sort().join(' '))console.log(`Hinweis: ${t} fehlt laut Daten bei: ${miss}`)}
+// Profile: vollständig, ohne Rechnungen, nur eigene Einheiten und Technologien in Stärken und Kombinationen
+const strip=n=>n.replace(/^(Early|Hardened|Veteran|Vanguard|Elite) /,'').replace(/ \(.*/,''),own={},T=JSON.parse(fs.readFileSync('data/technologies.json')).data,UU=JSON.parse(fs.readFileSync('data/units.json')).data;
+for(const x of[...T,...UU])for(const c of x.civs)(own[strip(x.name)]??=new Set).add(c);const names=Object.keys(own).filter(n=>n.length>4&&/[A-Z]/.test(n)).sort((a,b)=>b.length-a.length);
+for(const c in M.CIV){const p=M.PF[c],w='Profil '+c;if(!p||p.s.length<3||p.k.length<3||p.c.length<3||!p.d||p.b.some(b=>!M.ST[b])){bad(`${c}: Profil unvollständig`,w);continue}
+ if(!(M.GEG[c]||[]).every(g=>M.CIV[g]))bad(`${c}: Gegnerliste kaputt`,w);
+ let t=JSON.stringify([p.s,p.k,p.d]).replaceAll('Fast Castle','').replaceAll('Daimyo-Ausbau','').replaceAll('’',"'");if(/pro Minute|÷/.test(t))bad(`${c}: Rechnung im Profil`,w);
+ if(AV[c]&&c!='od'){const x=t.match(new RegExp(AV[c]));if(x)bad(`${c}: Profil empfiehlt ${x[0]}`,w)}
+ for(const n of names)if(t.includes(n)){if(!own[n].has(c))bad(`${c}: ${n} gehört nicht zu dieser Fraktion`,w);t=t.replaceAll(n,'~')}}
 console.log(`Prüfung: ${n} Phasen, ${err.size} Fehler`);for(const[t,x]of err)console.log(` - ${t} (${x.n}x, z. B. ${x.w})`);
 if(err.size)process.exit(1);
