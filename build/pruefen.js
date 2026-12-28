@@ -15,6 +15,8 @@ const R=[
 ['kt',/(?<!kein )Holzlager (bauen|setzen)|Händler/,'kein Holzlager, keine Händler'],
 ['tug',/Sammel-Upgrades/,'haben Trage-Upgrades statt Sammel-Upgrades'],
 ['de',/Upgrades (kaufen|holen)/,'Technologien sind gratis']];
+// Wahrzeichen mit klar schwächerer Siegquote (MacroMind, Rangliste Saison 14, Dezember 2026) darf kein Plan empfehlen
+const AV={vik:'Konungr Hall',hr:'Aachen Chapel|Regnitz Cathedral',gol:'Building Carts',jin:'Flower Pagoda',ma:'Farimba|Saharan',mac:'Grand Winery|Cistern of',mo:'Steppe Redoubt',ot:'Istanbul Imperial|^Sultanhani',ru:'Trinity',sco:'Stone of Destiny',tug:'Dome of the Faith',zx:'Meditation Gardens',kt:'Hospitaller|Castile'};
 let n=0;
 for(const c in M.CIV)for(const st in M.ST)for(const nx in M.NX){Object.assign(M.E,{civ:c,st,nx});const w=`${c} ${st} ${nx}`,L=M.macro(),pick=L.map(x=>x.lm).join(' ');
  for(const x of L){n++;const h=M.stage(x).replace(/<[^>]+>/g,' '),v=x.v;
@@ -28,6 +30,7 @@ for(const c in M.CIV)for(const st in M.ST)for(const nx in M.NX){Object.assign(M.
   if(/Keine neuen Herrenhäuser/.test(h)&&/Herrenhäuser (bauen|nachholen)/.test(h))bad(`${c}: Herrenhäuser bauen und nicht bauen zugleich`,w);
   // Tipps nur zu Wahrzeichen, die der Plan auch wählt
   for(const l of M.LM[c]){const q=l[1].replace(/ \(.*/,'').replace(/^.*: /,'').replace(/[„“]/g,'');if(x.side.some(t=>t.includes(q))&&!pick.includes(q))bad(`${c}: Tipp zu ${q}, der Plan wählt es aber nicht`,w)}
+  if(AV[c]&&new RegExp(AV[c]).test(x.lm))bad(`${c}: empfiehlt schwaches Wahrzeichen „${x.lm.split(':')[0]}“`,w);
   if(x.u&&!M.U.some(r=>r.F.includes(c)&&r.a<=x.a&&M.strip(r.n)==x.u))bad(`${c}: ${x.u} gibt es in Zeitalter ${x.a} nicht`,w);
   if(new Set(x.side).size!=x.side.length)bad(`${c}: doppelter Tipp in „${x.name}“`,w)}}
 // Sammel-Upgrades gegen den Datensatz
