@@ -29,7 +29,7 @@ for(const c in M.CIV){const x=M.SR[c],w='Texte '+c;if(!x||x.st.length<3||x.r.len
  for(const h of[...x.st,...x.r])if(/\d:\d\d|\d+ (Leute|Dorfbewohner)/.test([].concat(h).join(' ')))bad(`${c}: Bauplan statt Strategie`,w)}
 // Paarungen: jede der 625 muss sich berechnen lassen, jede Angriffs-Einheit muss es im genannten Zeitalter geben
 let pa=0;for(const g in M.CIV){if(!(M.TR[g]||[]).length)bad(`${g}: kein typischer Angriff`,g);for(const t of M.TR[g]||[]){if(t[2]&&!JSON.parse(fs.readFileSync('dist/units.json')).some(u=>u.b==t[2]&&u.f.split(' ').includes(g)&&u.a<=t[1]))bad(`${g}: ${t[2]} gibt es in Zeitalter ${t[1]} nicht`,t[0]);
- if(t[2])for(const c in M.CIV){pa++;const h=M.konter(c,g,t);if(/undefined|NaN/.test(h)||h.length<40||t[1]>1&&M.duell(c,t[1],g,t[2],t[1]).length<2)bad(`${c} gegen ${g}: keine Antwort`,t[0])}}}
+ if(t[2])for(const c in M.CIV){pa++;const h=M.konter(c,g,t);const mx=M.MX[c+'-'+g]||'',lw=(h.match(/Lass dagegen weg:<\/b> ([^<]*)/)||['',''])[1];for(const u of lw.split(/, | und /))if(u&&mx.includes(u.replace(/ \(.*/,'').replace('.','')))bad(`${c} gegen ${g}: Hinweis und Rechner widersprechen sich bei ${u}`,t[0]);if(/undefined|NaN/.test(h)||h.length<40||t[1]>1&&M.duell(c,t[1],g,t[2],t[1]).length<2)bad(`${c} gegen ${g}: keine Antwort`,t[0])}}}
 for(const k in M.MX)if(k.split('-').length!=2||!k.split('-').every(c=>M.CIV[c]))bad('Matchup-Hinweis mit falschem Kürzel '+k,k);
 for(const c in M.PL)for(const l in M.PL[c])if(!M.LM[c].some(x=>x[1]==l))bad(`${c}: Pro-Hinweis zu unbekanntem Wahrzeichen ${l}`,l);
 // Profile: vollständig, ohne Rechnungen, nur eigene Einheiten und Technologien in Stärken und Kombinationen
