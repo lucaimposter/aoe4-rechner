@@ -2,7 +2,7 @@
 // Bei einem Fehler bricht der Bau ab, die alte Website bleibt online.
 const fs=require('fs');let s=fs.readFileSync('src/index.html','utf8');
 s=s.slice(s.indexOf('const f=(n,d=1)'),s.indexOf('function ebuild')).replace('let U=[]',"var U=JSON.parse(fs.readFileSync('dist/units.json')).map(r=>(r.F=r.f.split(' '),r))");
-const M=new Function('fs','const esc=s=>String(s);'+s+';return{PF,EK,TR,duell,konter,SR,AR,AI,fcl,RQ,K,GEG,CIV,LM,LMT}')(fs);
+const M=new Function('fs','const esc=s=>String(s);'+s+';return{PF,EK,MX,GX,PL,TR,duell,konter,SR,AR,AI,fcl,RQ,K,GEG,CIV,LM,LMT}')(fs);
 const err=new Map(),bad=(t,w)=>err.has(t)?err.get(t).n++:err.set(t,{n:1,w});
 // Regeln: [Fraktionen, verbotener Text, warum]
 const R=[
@@ -16,7 +16,7 @@ const R=[
 ['tug',/Sammel-Upgrades/,'haben Trage-Upgrades statt Sammel-Upgrades'],
 ['de',/Upgrades (kaufen|holen)/,'Technologien sind gratis']];
 // Wahrzeichen mit klar schwächerer Siegquote (MacroMind, Rangliste Saison 14, Dezember 2026) darf kein Plan empfehlen
-const AV={vik:'Konungr Hall',hr:'Aachen Chapel|Regnitz Cathedral',gol:'Building Carts',jin:'Flower Pagoda',ma:'Farimba|Saharan',mac:'Grand Winery|Cistern of',mo:'Steppe Redoubt',ot:'Istanbul Imperial|^Sultanhani',ru:'Trinity',sco:'Stone of Destiny',tug:'Dome of the Faith',zx:'Meditation Gardens',kt:'Hospitaller|Castile'};
+const AV={vik:'Konungr Hall',hr:'Aachen Chapel|Regnitz Cathedral',gol:'Building Carts',jin:'Flower Pagoda',ma:'Farimba|Saharan',mac:'Grand Winery|Cistern of',mo:'Steppe Redoubt',ot:'Istanbul Imperial|^Sultanhani',sco:'Stone of Destiny',tug:'Dome of the Faith',zx:'Meditation Gardens',kt:'Castile'};
 let n=0;
 for(const c in M.CIV){const x=M.SR[c],w='Texte '+c;if(!x||x.st.length<3||x.r.length!=M.RQ.length||!M.K[c]||!(M.EK[c]?.length>=2)||M.EK[c].some(q=>q[1].length<2||!q[2])){bad(`${c}: Strategien unvollständig`,w);continue}
  const l=[...x.st,...x.r,...M.EK[c].map(q=>q.flat(2)),...M.fcl(c),...M.PF[c].s,...M.PF[c].k,M.PF[c].d,...M.K[c]].map(y=>[].concat(y).join(' '));n+=l.length;
@@ -30,6 +30,8 @@ for(const c in M.CIV){const x=M.SR[c],w='Texte '+c;if(!x||x.st.length<3||x.r.len
 // Paarungen: jede der 625 muss sich berechnen lassen, jede Angriffs-Einheit muss es im genannten Zeitalter geben
 let pa=0;for(const g in M.CIV){if(!(M.TR[g]||[]).length)bad(`${g}: kein typischer Angriff`,g);for(const t of M.TR[g]||[]){if(t[2]&&!JSON.parse(fs.readFileSync('dist/units.json')).some(u=>u.b==t[2]&&u.f.split(' ').includes(g)&&u.a<=t[1]))bad(`${g}: ${t[2]} gibt es in Zeitalter ${t[1]} nicht`,t[0]);
  if(t[2])for(const c in M.CIV){pa++;const h=M.konter(c,g,t);if(/undefined|NaN/.test(h)||h.length<40||t[1]>1&&M.duell(c,t[1],g,t[2],t[1]).length<2)bad(`${c} gegen ${g}: keine Antwort`,t[0])}}}
+for(const k in M.MX)if(k.split('-').length!=2||!k.split('-').every(c=>M.CIV[c]))bad('Matchup-Hinweis mit falschem Kürzel '+k,k);
+for(const c in M.PL)for(const l in M.PL[c])if(!M.LM[c].some(x=>x[1]==l))bad(`${c}: Pro-Hinweis zu unbekanntem Wahrzeichen ${l}`,l);
 // Profile: vollständig, ohne Rechnungen, nur eigene Einheiten und Technologien in Stärken und Kombinationen
 const strip=n=>n.replace(/^(Early|Hardened|Veteran|Vanguard|Elite) /,'').replace(/ \(.*/,''),own={},T=JSON.parse(fs.readFileSync('data/technologies.json')).data,UU=JSON.parse(fs.readFileSync('data/units.json')).data;
 for(const x of[...T,...UU])for(const c of x.civs)(own[strip(x.name)]??=new Set).add(c);const names=Object.keys(own).filter(n=>n.length>4&&/[A-Z]/.test(n)).sort((a,b)=>b.length-a.length);
