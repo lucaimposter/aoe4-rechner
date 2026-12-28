@@ -24,7 +24,7 @@ for(const[c,n]of Object.entries(CIV)){const k=K[c],t=TX[c],u=slug(n)+'/',D=t?.D|
 put('fraktionen/',page('AoE4 Fraktionen auf Deutsch: alle 25 Zivilisationen erklärt','Alle Fraktionen aus Age of Empires 4 mit Wirtschaft, Build Orders und besten Einheiten auf Deutsch.','fraktionen/','../','Alle Fraktionen','Such dir deine aus. Jede Seite erklärt die Boni, die Fahrpläne und die beste Armee.',`<ul class="l">${Object.values(CIV).sort((x,y)=>x.localeCompare(y,'de')).map(n=>`<li><a href="../${slug(n)}/">${n}</a></li>`).join('')}</ul>`));
 const d='Kostenloser AoE4 Rechner auf Deutsch: Einheiten gegeneinander ausrechnen, die Wirtschaft jeder Strategie ausreizen und die beste Armee für alle 25 Fraktionen finden.';
 src=src.replace(/<title>[^<]*<\/title>/,'').replace('<!--HEAD-->',head('AoE4 Rechner auf Deutsch: Kampf, Wirtschaft und beste Armee',d,'',GOOGLE?`<meta name="google-site-verification" content="${e(GOOGLE)}">`:'')).replace('<!--FOOT-->',`<style>footer{padding:20px max(16px,calc(50vw - 560px));color:var(--soft);font-size:15px}footer a{color:inherit}</style>${foot('')}`);
-fs.writeFileSync('dist/index.html',src);fs.cpSync('src/fonts','dist/fonts',{recursive:true});
+fs.writeFileSync('dist/index.html',src);fs.cpSync('src/fonts','dist/fonts',{recursive:true});fs.cpSync('src/static','dist',{recursive:true});
 fs.writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u=>`<url><loc>${BASE}/${u}</loc></url>`).join('')}</urlset>`);
 fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
 console.log(urls.length,'Seiten, Patch',patch);
