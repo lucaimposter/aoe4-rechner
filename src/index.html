@@ -119,7 +119,7 @@ summary{cursor:pointer;font-size:19px;font-weight:700;min-height:44px;padding:8p
 <section><h2>Diese Upgrades zuerst</h2><ul class="tips" id="aup"></ul>
 <h3>So führst du die Mischung</h3><ul class="tips"><li>Front zuerst losschicken, Fernkampf eine Sekunde später. Sonst stehen die Schützen vorn.</li><li>Reiter seitlich halten und erst losschicken, wenn die Fronten kämpfen. Nie in Speerträger reiten.</li><li>Ab Zeitalter III 2 bis 3 Belagerungswaffen dazu: Mangonel gegen dichte Fernkämpfer, Springald gegen Belagerung.</li><li>Schau vor jedem Nachbauen, was der Gegner hat, und verschieb die Anteile.</li></ul></section>
 <section class="alt"><h2>So ist das berechnet</h2><p>Alle sinnvollen Zweier- und Dreiermischungen einer Fraktion kämpfen bei gleichen Ressourcen, in Zeitalter IV zusätzlich bei gleicher Bevölkerung. Bewertet werden der Durchschnitt und das schlechteste Ergebnis.</p><p>Nahkämpfer müssen erst heranlaufen, höchstens fünf können ein Ziel angreifen, und Reiter suchen sich lohnende Ziele. Nicht enthalten sind Belagerung, Helden, Flächenschaden, aktive Fähigkeiten, Heilung und dein Mikro. Einheiten, die es nur begrenzt gibt, sind ausgelassen.</p></section>
-</div></main>
+</div><!--INFO--></main>
 <!--FOOT-->
 <script>
 {
@@ -281,7 +281,7 @@ function rank(B){const s=S.A;
 const save=()=>{try{localStorage.setItem('aoe4calc2',JSON.stringify({...S,E}))}catch{}};
 function start(d){
  let o=d&&d.A?d:null;const want=new URLSearchParams(location.search).get('civ');if(!o)try{o=JSON.parse(localStorage.getItem('aoe4calc2'))}catch{}
- Promise.all(['units.json','combos.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([j,k])=>{U=j;CB=k;U.forEach(r=>r.F=r.f.split(' '));
+ Promise.all(['units.json','combos.json'].map(u=>fetch((document.querySelector('main').dataset.r||'')+u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([j,k])=>{U=j;CB=k;U.forEach(r=>r.F=r.f.split(' '));
   if(o&&o.A&&o.B&&rec(o.A)&&rec(o.B))S={...S,...o};else{preset(S.A,'all');preset(S.B,'all')}
   if(o&&o.E&&!o.E.v){o.E.op={};o.E.ov={};o.E.u={}}
   if(o&&o.E&&CIV[o.E.civ]&&ST[o.E.st])E={...E,...o.E,v:3};if(!NX[E.nx]||o&&o.E&&(o.E.v||0)<3)E.nx='m';E.ph=0;E.ov={};E.op={};E.u={};E.stk={};delete S.E;
@@ -923,7 +923,7 @@ function adraw(){if(!CB)return;const c=E.civ;let a=E.aa||3;$('aciv').value=c;$('
  $('aup').innerHTML=[c=='vik'?'<li><b>Pasture and Loom und Smithy:</b> je einmal auf ein Langhaus. Rüstung und Schaden kommen dann von selbst.</li>':'',c!='vik'&&mel?'<li><b>Schmiede zuerst:</b> Rüstung für die Front, danach Nahkampfschaden.</li>':'',c!='vik'&&ran?'<li><b>Schmiede danach:</b> Fernkampfschaden für die Schützen.</li>':'',...t.map(x=>`<li><b>${esc(x[1])}:</b> ${x[6]} (${[...new Set(seen[x[0]].n)].map(esc).join(', ')})</li>`)].join('')}
 function abuild(){$('aciv').innerHTML=$('eciv').innerHTML;$('aciv').onchange=e=>{E.civ=e.target.value;edraw();adraw();save()};$('aage').onclick=e=>{const a=+e.target.dataset.a;if(a){E.aa=a;adraw();save()}}}
 const GB=u=>2;
-function view(){const w=/^#(wirtschaft|armee)$/.test(location.hash)?location.hash.slice(1):'kampf';for(const v of['kampf','wirtschaft','armee'])$('v'+v).hidden=v!=w;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function view(){const w=/^#(wirtschaft|armee)$/.test(location.hash)?location.hash.slice(1):document.querySelector('main').dataset.v||'kampf';for(const v of['kampf','wirtschaft','armee'])$('v'+v).hidden=v!=w;document.querySelectorAll('nav a').forEach(a=>(a.dataset.v||a.hash.slice(1))==w?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{view();scrollTo(0,0)});view();
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,E}));if(hot?.ready)hot.ready(start);else start(hot?.data);
