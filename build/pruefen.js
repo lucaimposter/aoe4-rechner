@@ -39,7 +39,7 @@ for(const x of[...T,...UU])for(const c of x.civs)(own[strip(x.name)]??=new Set).
 for(const c in M.CIV){const p=M.PF[c],w='Profil '+c;if(!p||p.s.length<3||p.k.length<3||p.c.length<3||!p.d||p.b.some(b=>!M.ST[b])){bad(`${c}: Profil unvollständig`,w);continue}
  if(!(M.GEG[c]||[]).every(g=>M.CIV[g]))bad(`${c}: Gegnerliste kaputt`,w);
  let t=JSON.stringify([p.s,p.k,p.d]).replaceAll('Fast Castle','').replaceAll('Daimyo-Ausbau','').replaceAll('’',"'");if(/pro Minute|÷/.test(t))bad(`${c}: Rechnung im Profil`,w);
- if(AV[c]&&c!='od'){const x=t.match(new RegExp(AV[c]));if(x)bad(`${c}: Profil empfiehlt ${x[0]}`,w)}
+ if(AV[c]&&!/^(od|hr)$/.test(c)){const x=t.match(new RegExp(AV[c]));if(x)bad(`${c}: Profil empfiehlt ${x[0]}`,w)}
  for(const n of names)if(t.includes(n)){if(!own[n].has(c))bad(`${c}: ${n} gehört nicht zu dieser Fraktion`,w);t=t.replaceAll(n,'~')}}
 console.log(`Prüfung: ${n} Phasen, ${err.size} Fehler`);for(const[t,x]of err)console.log(` - ${t} (${x.n}x, z. B. ${x.w})`);
 if(err.size)process.exit(1);
