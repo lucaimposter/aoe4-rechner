@@ -22,3 +22,7 @@ Bei jeder Änderung und jede Nacht baut GitHub die Seite neu. Schlägt das fehl,
 ## Rechte
 
 Age of Empires IV © Microsoft Corporation. AoE4 Rechner entstand nach Microsofts [Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules) mit Inhalten aus Age of Empires IV. Es wird von Microsoft weder unterstützt noch ist es mit Microsoft verbunden. Nicht kommerziell. Spieldaten: [aoe4world/data](https://github.com/aoe4world/data). Schriften: Alegreya Sans und Grenze Gotisch (SIL Open Font License).
+
+## Prüfung vor dem Veröffentlichen
+
+`build/pruefen.js` läuft bei jedem Bau. Sie testet alle Pläne aller 25 Fraktionen auf Widersprüche zu den Spielregeln (zum Beispiel Nahrung für Wikinger-Dorfbewohner, Stein für ein Dorfzentrum der Mongolen). Bei einem Fehler bricht der Bau ab und die alte Version bleibt online. Neue Regeln kommen in die Liste `R`.
