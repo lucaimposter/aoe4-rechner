@@ -10,11 +10,11 @@
 - [ ] Google Search Console anmelden, Code als Variable `GOOGLE_CODE` eintragen
 
 ## Danach
-- [ ] Feedback von Spielern sammeln, Fahrpläne im Spiel testen
+- [ ] Feedback von Spielern sammeln, Strategien im Spiel testen
 - [ ] Vorschaubild für geteilte Links
 - [ ] Belagerung und Flächenschaden in der Simulation
 - [ ] Wasserkarten und Schiffe
 - [ ] Englische Version
 
 ## Nach jedem Patch
-- [ ] Patchnotes gegen Boni, Upgrade-Liste und Fahrpläne prüfen
+- [ ] Patchnotes gegen Boni, Upgrade-Liste und Strategien prüfen

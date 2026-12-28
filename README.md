@@ -6,7 +6,7 @@ Deutscher Rechner für Age of Empires IV: Einheiten vergleichen, Dorfbewohner ve
 
 | Datei | Aufgabe |
 |---|---|
-| `src/index.html` | Der Rechner mit allen Texten, Fahrplänen und Boni |
+| `src/index.html` | Der Rechner mit allen Texten, Strategien und Boni |
 | `build/units.py` | Macht aus den Spieldaten die Einheitenliste |
 | `build/combos.js` | Simuliert die besten Armeen je Fraktion |
 | `build/pages.js` | Baut die Fraktionsseiten, Sitemap und Vorschautexte |
@@ -17,7 +17,7 @@ Bei jeder Änderung und jede Nacht baut GitHub die Seite neu. Schlägt das fehl,
 ## Was automatisch läuft und was nicht
 
 - **Automatisch:** Einheitenwerte, Kosten, beste Armeen und Patch-Nummer.
-- **Von Hand:** Fahrpläne, Tipps, Wirtschaftsboni und die Upgrade-Liste `T` in `src/index.html`. Nach jedem Balance-Patch prüfen.
+- **Von Hand:** Strategien, Tipps, Wirtschaftsboni und die Upgrade-Liste `T` in `src/index.html`. Nach jedem Balance-Patch prüfen.
 
 ## Rechte
 

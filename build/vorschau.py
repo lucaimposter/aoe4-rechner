@@ -12,12 +12,12 @@ foot='<div class="foot"><span>strategy-calculator.com</span><small>Inoffizielles
 def card(bg,t,p,c,size):return f'<div class="main" style="background:{bg}"><h1 style="font-size:{size}px;max-width:800px">{t}</h1><p>{p}</p><div class="sh">{shield(*c,230)}</div></div>'+foot
 home=f'''<div style="flex:1;display:grid;grid-template-columns:1fr 1fr;text-align:center;position:relative"><div style="background:#1d4e9e;padding-top:62px">{shield('#fff','#c9d6ee',130)}<div class="g" style="font-size:78px;margin-top:14px">Royal Knight</div></div><div style="background:#a8231f;padding-top:62px">{shield('#fff','#f0cfcd',130)}<div class="g" style="font-size:78px;margin-top:14px">Spearman</div></div></div>
 <div style="background:#f5c62c;color:#17171c;height:190px;padding:0 64px;display:flex;flex-direction:column;justify-content:center"><h1 style="font-size:84px">Wer gewinnt?</h1><div style="font-size:40px;font-weight:500">AoE4 Kampfrechner für alle 25 Fraktionen</div></div>'''+foot
-J={'start':home,'wirtschaft':card('#2f6b3a','AoE4 Wirtschaft','Was du wann baust, wann du angreifst. Für jede Fraktion.',('#f5c62c','#d9a90f'),128),'beste-armee':card('#5b2a6e','AoE4 beste Armee','Welche Einheiten zusammen gewinnen. Für jede Fraktion.',('#f5c62c','#d9a90f'),128),'fraktionen':card('#2f6b3a','Alle 25 Fraktionen','Fahrpläne, Wahrzeichen und beste Armee auf Deutsch.',('#f5c62c','#d9a90f'),120)}
+J={'start':home,'wirtschaft':card('#2f6b3a','AoE4 Wirtschaft','Beste Strategien und Antworten. Für jede Fraktion.',('#f5c62c','#d9a90f'),128),'beste-armee':card('#5b2a6e','AoE4 beste Armee','Welche Einheiten zusammen gewinnen. Für jede Fraktion.',('#f5c62c','#d9a90f'),128),'fraktionen':card('#2f6b3a','Alle 25 Fraktionen','Strategien, Wahrzeichen und beste Armee auf Deutsch.',('#f5c62c','#d9a90f'),120)}
 for d in sorted(D.iterdir()):
     f=d/'index.html'
     if d.name in J or not f.exists(): continue
     n=re.search(r'<h1>(.*?) in AoE4</h1>',f.read_text())
-    if n: J[d.name]=card('#2f6b3a',n[1],'AoE4: Fahrpläne, Wahrzeichen und beste Armee',('#f5c62c','#d9a90f'),136 if len(n[1])<14 else 104)
+    if n: J[d.name]=card('#2f6b3a',n[1],'AoE4: Strategien, Wahrzeichen und beste Armee',('#f5c62c','#d9a90f'),136 if len(n[1])<14 else 104)
 with sync_playwright() as p:
     b=p.chromium.launch(); g=b.new_page(viewport={'width':1200,'height':630}); t=R/'dist/_v.html'
     for k,h in J.items():
