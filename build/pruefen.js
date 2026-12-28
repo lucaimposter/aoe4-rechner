@@ -2,7 +2,7 @@
 // Bei einem Fehler bricht der Bau ab, die alte Website bleibt online.
 const fs=require('fs');let s=fs.readFileSync('src/index.html','utf8');
 s=s.slice(s.indexOf('const f=(n,d=1)'),s.indexOf('function ebuild')).replace('let U=[]',"var U=JSON.parse(fs.readFileSync('dist/units.json')).map(r=>(r.F=r.f.split(' '),r))");
-const M=new Function('fs','const esc=s=>String(s);'+s+';return{PF,EK,SR,RQ,K,GEG,CIV,LM,LMT}')(fs);
+const M=new Function('fs','const esc=s=>String(s);'+s+';return{PF,EK,SR,AR,AI,fcl,RQ,K,GEG,CIV,LM,LMT}')(fs);
 const err=new Map(),bad=(t,w)=>err.has(t)?err.get(t).n++:err.set(t,{n:1,w});
 // Regeln: [Fraktionen, verbotener Text, warum]
 const R=[
@@ -19,10 +19,12 @@ const R=[
 const AV={vik:'Konungr Hall',hr:'Aachen Chapel|Regnitz Cathedral',gol:'Building Carts',jin:'Flower Pagoda',ma:'Farimba|Saharan',mac:'Grand Winery|Cistern of',mo:'Steppe Redoubt',ot:'Istanbul Imperial|^Sultanhani',ru:'Trinity',sco:'Stone of Destiny',tug:'Dome of the Faith',zx:'Meditation Gardens',kt:'Hospitaller|Castile'};
 let n=0;
 for(const c in M.CIV){const x=M.SR[c],w='Texte '+c;if(!x||x.st.length<3||x.r.length!=M.RQ.length||!M.K[c]||!(M.EK[c]?.length>=2)||M.EK[c].some(q=>q[1].length<2||!q[2])){bad(`${c}: Strategien unvollständig`,w);continue}
- const l=[...x.st,...x.r,...M.EK[c].map(q=>q.flat(2)),...M.PF[c].s,...M.PF[c].k,M.PF[c].d,...M.K[c]].map(y=>[].concat(y).join(' '));n+=l.length;
+ const l=[...x.st,...x.r,...M.EK[c].map(q=>q.flat(2)),...M.fcl(c),...M.PF[c].s,...M.PF[c].k,M.PF[c].d,...M.K[c]].map(y=>[].concat(y).join(' '));n+=l.length;
  for(const h of l){if(/undefined|NaN|\bnull\b|[{}]/.test(h)||h.trim().length<15)bad(`${c}: kaputter Text`,h);for(const[k,re,y]of R)if(k.split(' ').includes(c)&&re.test(h))bad(`${c}: „${h.match(re)[0]}“, aber: ${y}`,h)}
- // Gegen Fast Castle nie ungeschützt wachsen
- if(!/Speerträger|Speere|Pike|Donso|Bondi|Atgeir|Limitanei|Heavy Spear|angreif|Angriff|Druck|stören|blockier|Gold|Castle Rush|Reliquien/.test(x.r[2])||/^Zweites Dorfzentrum/.test(x.r[2]))bad(`${c}: wächst ungeschützt gegen Fast Castle`,w);
+ // Antworten auf Ritter und Rüstung müssen laut Spieldaten wirklich Bonusschaden haben, und zwar im genannten Zeitalter
+ const bon=(nm,k,a)=>JSON.parse(fs.readFileSync('data/units.json')).data.some(u=>u.civs.includes(c)&&u.age<=a&&u.name.replace(/^(Early|Hardened|Veteran|Elite) /,'')==nm&&u.weapons.some(z=>z.modifiers.some(m=>m.value>=4&&m.target.class.some(q=>q.length==1&&q[0]==k))));
+ if(!bon(M.AR[c]||'Spearman','cavalry',2))bad(`${c}: ${M.AR[c]||'Spearman'} hilft laut Daten nicht gegen Ritter`,w);
+ if(!bon(M.AI[c]||'Crossbowman','heavy',c=='ma'?2:3))bad(`${c}: ${M.AI[c]||'Crossbowman'} hilft laut Daten nicht gegen Rüstung`,w);
  if(/Yari[^.]*(gegen|halten)[^.]*(Reiter|Ritter)/.test(l.join(' ').replace(/Yari-Reiter/g,'Yari')))bad(`${c}: Yari-Reiter haben kaum Bonus gegen Reiter`,w);
  // Keine Build Order: keine Uhrzeiten und keine Dorfbewohner-Zahlen
  for(const h of[...x.st,...x.r])if(/\d:\d\d|\d+ (Leute|Dorfbewohner)/.test([].concat(h).join(' ')))bad(`${c}: Bauplan statt Strategie`,w)}
@@ -31,7 +33,7 @@ const strip=n=>n.replace(/^(Early|Hardened|Veteran|Vanguard|Elite) /,'').replace
 for(const x of[...T,...UU])for(const c of x.civs)(own[strip(x.name)]??=new Set).add(c);const names=Object.keys(own).filter(n=>n.length>4&&/[A-Z]/.test(n)).sort((a,b)=>b.length-a.length);
 for(const c in M.CIV){const p=M.PF[c],w='Profil '+c;if(!p||p.s.length<3||p.k.length<3||p.c.length<3||!p.d){bad(`${c}: Profil unvollständig`,w);continue}
  if(!(M.GEG[c]||[]).every(g=>M.CIV[g]))bad(`${c}: Gegnerliste kaputt`,w);
- let t=JSON.stringify([p.s,p.k,p.d,M.SR[c],M.EK[c]]).replace(/Fast Castle|Castle Rush/g,'').replace(/Daimyo( Manor|-Ausbau)/g,'').replaceAll('’',"'");if(/pro Minute|÷/.test(t))bad(`${c}: Rechnung im Profil`,w);
+ let t=JSON.stringify([p.s,p.k,p.d,M.SR[c],M.EK[c],M.fcl(c)]).replace(/Fast Castle|Castle Rush/g,'').replace(/Daimyo( Manor|-Ausbau)/g,'').replaceAll('’',"'");if(/pro Minute|÷/.test(t))bad(`${c}: Rechnung im Profil`,w);
  if(AV[c]&&!/^(od|hr)$/.test(c)){const x=JSON.stringify([p.s,p.k,p.d,M.SR[c],M.EK[c].map(q=>q[2])]).match(new RegExp(AV[c]));if(x)bad(`${c}: Profil empfiehlt ${x[0]}`,w)}
  for(const n of names)if(t.includes(n)){if(!own[n].has(c))bad(`${c}: ${n} gehört nicht zu dieser Fraktion`,w);t=t.replaceAll(n,'~')}}
 console.log(`Prüfung: ${n} Texte, ${err.size} Fehler`);for(const[t,x]of err)console.log(` - ${t} (${x.n}x, z. B. ${x.w})`);
