@@ -21,6 +21,9 @@ let n=0;
 for(const c in M.CIV){const x=M.SR[c],w='Texte '+c;if(!x||x.st.length<3||x.r.length!=M.RQ.length||!M.K[c]||!(M.EK[c]?.length>=2)||M.EK[c].some(q=>q[1].length<2||!q[2])){bad(`${c}: Strategien unvollständig`,w);continue}
  const l=[...x.st,...x.r,...M.EK[c].map(q=>q.flat(2)),...M.PF[c].s,...M.PF[c].k,M.PF[c].d,...M.K[c]].map(y=>[].concat(y).join(' '));n+=l.length;
  for(const h of l){if(/undefined|NaN|\bnull\b|[{}]/.test(h)||h.trim().length<15)bad(`${c}: kaputter Text`,h);for(const[k,re,y]of R)if(k.split(' ').includes(c)&&re.test(h))bad(`${c}: „${h.match(re)[0]}“, aber: ${y}`,h)}
+ // Gegen Fast Castle nie ungeschützt wachsen
+ if(!/Speerträger|Speere|Pike|Donso|Bondi|Atgeir|Limitanei|Heavy Spear|angreif|Angriff|Druck|stören|blockier|Gold|Castle Rush|Reliquien/.test(x.r[2])||/^Zweites Dorfzentrum/.test(x.r[2]))bad(`${c}: wächst ungeschützt gegen Fast Castle`,w);
+ if(/Yari[^.]*(gegen|halten)[^.]*(Reiter|Ritter)/.test(l.join(' ').replace(/Yari-Reiter/g,'Yari')))bad(`${c}: Yari-Reiter haben kaum Bonus gegen Reiter`,w);
  // Keine Build Order: keine Uhrzeiten und keine Dorfbewohner-Zahlen
  for(const h of[...x.st,...x.r])if(/\d:\d\d|\d+ (Leute|Dorfbewohner)/.test([].concat(h).join(' ')))bad(`${c}: Bauplan statt Strategie`,w)}
 // Profile: vollständig, ohne Rechnungen, nur eigene Einheiten und Technologien in Stärken und Kombinationen
